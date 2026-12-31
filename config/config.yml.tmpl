@@ -31,6 +31,12 @@ server:
         credentials: false
     maxmind_db_path: "./config/GeoLite2-Country.mmdb"
 
+traefik:
+    # Put the CrowdSec bouncer (config/traefik/dynamic_config.yml) in front of
+    # every public resource. Without this only the Pangolin dashboard is
+    # protected: CrowdSec bans scanners, but nothing enforces it on the other sites.
+    additional_middlewares: ["crowdsec@file"]
+
 email:
     smtp_host: "smtp.gmail.com"
     smtp_port: 587

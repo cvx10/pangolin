@@ -10,6 +10,15 @@ http:
           enabled: true
           crowdsecLapiKey: "{{ env "CROWDSEC_LAPI_KEY" }}"
           crowdsecLapiHost: "crowdsec:8080"
+          # stream: bans are pulled every 15 s and shared by all routers. The
+          # default (live) caches "not banned" for 60 s per IP, longer than most
+          # scans last.
+          crowdsecMode: stream
+          updateIntervalSeconds: 15
+          # -1 = keep serving when CrowdSec is down. The default (0) answers 403
+          # on every site. shortcut: if Traefik starts before CrowdSec, bans older
+          # than that start are not loaded; restart traefik to reload them.
+          updateMaxFailure: -1
           banHTMLFilePath: "/etc/traefik/ban.html"
     redirect-to-https:
       redirectScheme:

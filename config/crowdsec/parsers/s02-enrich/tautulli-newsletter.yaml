@@ -1,0 +1,7 @@
+name: local/tautulli-newsletter
+description: "Posters loaded by the Tautulli newsletter are not a crawl"
+filter: "evt.Meta.service == 'http' && evt.Meta.log_type == 'http_access-log'"
+whitelist:
+  reason: "Tautulli newsletter images"
+  expression:
+    - evt.Meta.target_fqdn startsWith 'tautulli.' && evt.Meta.http_verb == 'GET' && evt.Meta.http_status in ['200', '304'] && evt.Meta.http_path startsWith '/image/'
