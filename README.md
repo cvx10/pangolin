@@ -277,6 +277,15 @@ This stack includes CrowdSec for:
 - **Virtual patching**: Protects against known CVEs
 - **Generic rules**: Blocks SQL injection, XSS, and common attacks
 
+The bouncer protects **every** public resource (`traefik.additional_middlewares` in
+`config/config.yml.tmpl`): an IP banned for what it did on one site gets a 403 on
+all of them, within 15 s. If CrowdSec is down, sites stay open.
+
+Exceptions for legitimate traffic are local parsers, e.g.
+`config/crowdsec/parsers/s02-enrich/tautulli-newsletter.yaml` (opening the newsletter
+loads about 50 posters at once, which looks like a crawl). `deploy.sh` does not
+restart CrowdSec, so after changing one: `docker compose restart crowdsec`.
+
 ### Traefik Security
 
 - Automatic HTTPS with Let's Encrypt
